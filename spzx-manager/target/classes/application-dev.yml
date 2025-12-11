@@ -1,0 +1,39 @@
+
+# 配置服务端口号
+server:
+  port: 8501
+
+# 配置数据库连接信息
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.150.101:3306/db_spzx?characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  # Redis的相关配置
+  data:
+    redis:
+      host: 192.168.150.101
+      port: 6379
+      # password: 1234
+      password: 123456
+
+# mybatis的配置
+mybatis:
+  config-location: classpath:/mybatis-config.xml
+  mapper-locations: classpath:/mapper/*/*.xml
+
+
+# 权限认证的配置
+spzx:
+  auth:
+    noAuthUrls:
+      - /admin/system/index/login
+      - /admin/system/index/generateValidateCode
+
+  minio:
+    endpointUrl: http://192.168.150.101:9090
+    accessKey: minioadmin
+    secretKey: MinioAdmin123!
+    bucketName: spzx-bucket

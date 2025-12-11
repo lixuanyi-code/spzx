@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.manager.mapper.SysMenuMapper">
+
+
+    <resultMap id="sysMenuMap" type="com.atguigu.spzx.model.entity.system.SysMenu" autoMapping="true">
+
+
+    </resultMap>
+    <insert id="save" parameterType="com.atguigu.spzx.model.entity.system.SysMenu">
+        INSERT INTO sys_menu(
+            id,
+            parent_id,
+            title,
+            component,
+            sort_value,
+            status
+        ) VALUES (
+            #{id},
+            #{parentId},
+            #{title},
+            #{component},
+            #{sortValue},
+            #{status}
+        )
+    </insert>
+    <update id="update">
+        update sys_menu set
+        <if test="parentId != null and parentId != ''">
+            parent_id = #{parentId},
+        </if>
+        <if test="title != null and title != ''">
+            title = #{title},
+        </if>
+        <if test="component != null and component != ''">
+            component = #{component},
+        </if>
+        <if test="sortValue != null">
+            sort_value = #{sortValue},
+        </if>
+        <if test="status != null">
+            status = #{status},
+        </if>
+        update_time =  now()
+        where
+        id = #{id}
+    </update>
+
+    <update id="delete" parameterType="java.lang.Long">
+        update sys_menu set
+        is_deleted = 1
+        where
+        id = #{id}
+        and
+        is_deleted = 0
+    </update>
+
+
+    <!-- 用于select查询公用抽取的列 -->
+    <select id="findAll" resultMap="sysMenuMap">
+
+        SELECT
+            id,
+            parent_id,
+            title,
+            component,
+            sort_value,
+            status,
+            create_time,
+            update_time,
+            is_deleted
+        FROM sys_menu
+        WHERE is_deleted = 0
+        ORDER BY sort_value
+    </select>
+    <select id="selectCountById" resultType="java.lang.Integer" parameterType="java.lang.Long">
+        SELECT
+            count(*)
+        FROM sys_menu
+        WHERE parent_id = #{id}
+          AND is_deleted = 0
+    </select>
+    <select id="selectListByUserId" resultType="com.atguigu.spzx.model.entity.system.SysMenu">
+        SELECT DISTINCT m.* FROM sys_menu m
+                                     INNER JOIN sys_role_menu rm ON rm.menu_id = m.id
+                                     INNER JOIN sys_user_role ur ON ur.role_id = rm.role_id
+        WHERE ur.user_id=#{userId} and m.is_deleted = 0
+    </select>
+    <select id="selectById" resultType="com.atguigu.spzx.model.entity.system.SysMenu">
+        select id, parent_id, title, component, sort_value, status, create_time, update_time, is_deleted from sys_menu where id = #{id}
+    </select>
+</mapper>
